@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "579130215120",
+    "project_id": "mynotes-project-irene",
+    "storage_bucket": "mynotes-project-irene.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579130215120:android:c264854e220b6126296cd5",
+        "android_client_info": {
+          "package_name": "at.notesapp.mynotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpN4OlfDADMqmF3K_bueC8Tmrn45EgvC4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
