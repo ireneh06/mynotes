@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'dart:developer' as devtools show log;
 
+import 'package:mynotes/constants/routes.dart';
+
 class LoginView extends StatefulWidget {
   //strg - stateful
   const LoginView({super.key});
@@ -66,10 +68,9 @@ class _LoginViewState extends State<LoginView> {
                   email: email,
                   password: password,
                 );
-
                 Navigator.of(
                   context,
-                ).pushNamedAndRemoveUntil('/notes/', (route) => false);
+                ).pushNamedAndRemoveUntil(notesRoute, (route) => false);
               } on FirebaseAuthException catch (e) {
                 //means not found
                 if (e.code == 'user-not-found') {
@@ -86,7 +87,7 @@ class _LoginViewState extends State<LoginView> {
             onPressed: () {
               Navigator.of(
                 context,
-              ).pushNamedAndRemoveUntil('/register/', (route) => false);
+              ).pushNamedAndRemoveUntil(registerRoute, (route) => false);
               //remove enverything before pushing new route, new widget will replace old, false- removing everything from route
               //error with false bc pushing route to screen that has no scaffold, column need scaffold
               //give reg view a scaffold
