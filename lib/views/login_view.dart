@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'dart:developer' as devtools show log;
 
 class LoginView extends StatefulWidget {
   //strg - stateful
@@ -60,20 +61,22 @@ class _LoginViewState extends State<LoginView> {
               final password = _password.text;
 
               try {
-                final userCredential = await FirebaseAuth.instance
-                    .signInWithEmailAndPassword(
-                      //sign in create - login register!! not much change
-                      email: email,
-                      password: password,
-                    );
-                print(userCredential);
+                await FirebaseAuth.instance.signInWithEmailAndPassword(
+                  //sign in create - login register!! not much change
+                  email: email,
+                  password: password,
+                );
+
+                Navigator.of(
+                  context,
+                ).pushNamedAndRemoveUntil('/notes/', (route) => false);
               } on FirebaseAuthException catch (e) {
                 //means not found
                 if (e.code == 'user-not-found') {
-                  print('User not found');
+                  devtools.log('User not found');
                 } else if (e.code == 'wrong-password') {
-                  print('Wrong password');
-                  print(e.code);
+                  devtools.log('Wrong password');
+                  devtools.log(e.code);
                 }
               }
             },
