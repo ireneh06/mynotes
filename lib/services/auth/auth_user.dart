@@ -5,8 +5,10 @@ import 'package:flutter/cupertino.dart';
 class AuthUser {
   final bool isEmailVerified;
 
-  const AuthUser(this.isEmailVerified);
+  const AuthUser({required this.isEmailVerified});
 
   //factory initializer,
-  factory AuthUser.fromFirebase(User user) => AuthUser(user.emailVerified);
+  factory AuthUser.fromFirebase(User user) => AuthUser(
+    isEmailVerified: user.emailVerified,
+  ); //requ: needs isEmailVF: variable
 }
